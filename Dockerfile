@@ -4,7 +4,7 @@
 # hobbesd/SimpleJadePinServer. Every update needs a new review: change
 # SOURCE_COMMIT, SHA256SUMS and the patch only after that review.
 
-ARG PYTHON_IMAGE=python:3.12-alpine@sha256:bc21b0346f531d55bcf3759f1f03df668fa0f0ba6bb1f5fa50f395f9dd680ea7
+ARG PYTHON_IMAGE=python:3.12-alpine@sha256:94167f61bd1ac946d05c1693f3ac2bc0eacfd9258d37ed021766acb6fb7893b8
 ARG SOURCE_COMMIT=4ee0e8a1389ca052f15c49305bd5946d9682f98a
 
 # --- 1. Fetch the reviewed commit, check every file, apply our patch -------
