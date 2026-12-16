@@ -11,13 +11,16 @@ ARG SOURCE_COMMIT=4ee0e8a1389ca052f15c49305bd5946d9682f98a
 FROM ${PYTHON_IMAGE} AS source
 ARG SOURCE_COMMIT
 ADD --keep-git-dir=false https://github.com/hobbesd/SimpleJadePinServer.git#${SOURCE_COMMIT} /src
-COPY SHA256SUMS fail-closed-key.patch apply_patch.py /build/
+COPY SHA256SUMS fail-closed-key.patch urlb-tailscale.patch apply_patch.py /build/
 WORKDIR /src
 # Stops the build if any file differs from what was reviewed, then
-# applies the patch and checks the patched file is exactly the reviewed one.
+# applies the patches and checks each patched file is exactly the reviewed one.
+# urlb-tailscale.patch only prefills urlB on the Oracle QR page (Bertram's setup).
 RUN sha256sum -c /build/SHA256SUMS \
  && python3 -I /build/apply_patch.py /build/fail-closed-key.patch SimpleJadePinServer.py \
- && echo "58ce0e817967128c722c98edf0ebf1b0ef0e6c56822fbd5df48f922fa466edc3  SimpleJadePinServer.py" | sha256sum -c -
+ && echo "58ce0e817967128c722c98edf0ebf1b0ef0e6c56822fbd5df48f922fa466edc3  SimpleJadePinServer.py" | sha256sum -c - \
+ && python3 -I /build/apply_patch.py /build/urlb-tailscale.patch oracle_qr.html \
+ && echo "c51d71024f9b60895833f18d70a248a1c52dcfc6a0aed90023a98e5117579672  oracle_qr.html" | sha256sum -c -
 
 # --- 2. Runtime image --------------------------------------------------------
 FROM ${PYTHON_IMAGE}
